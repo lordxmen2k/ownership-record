@@ -131,12 +131,12 @@ existed.
 The paper uses the following terms in fixed senses. Each is defined here once and
 used consistently thereafter.
 
-**The threat, and T<sub>q</sub>.** The *threat* is the arrival of a cryptographically
+**The threat, and T_q.** The *threat* is the arrival of a cryptographically
 relevant quantum computer: a machine able to derive a private key from a public
-key in the elliptic curve groups used by the chains in scope. T<sub>q</sub> denotes the
+key in the elliptic curve groups used by the chains in scope. T_q denotes the
 time at which that capability first exists. It is a parameter of the threat
 model, not a forecast, and this paper asserts no date for it; §1.1 gives current
-resource estimates rather than a schedule. *Pre-threat* means before T<sub>q</sub>.
+resource estimates rather than a schedule. *Pre-threat* means before T_q.
 
 **Holder.** The party asserting control of key material, who builds the record
 and holds it privately until it is needed.
@@ -193,7 +193,7 @@ entry, rather than assuming one chain or one algorithm at document level.
 
 **Evidentiary value.** The weight a relying party can place on a record's
 assertion. Figure 4 plots it for the two components separately: the signature's
-evidentiary value falls to zero at T<sub>q</sub>, and the anchor's does not.
+evidentiary value falls to zero at T_q, and the anchor's does not.
 
 **Sunset and flag day.** A *sunset* is a protocol rule that, from a fixed point,
 stops accepting legacy quantum-vulnerable signatures. A *flag day* is that fixed
@@ -291,9 +291,9 @@ scheme with an unbalanced eXtended Merkle Signature Scheme (XMSS) tree to reach
 ### 3.1 Adversary capabilities
 
 The adversary can read everything published, including every anchored
-commitment. The adversary can, at some future time T<sub>q</sub> (§1.5), derive any
+commitment. The adversary can, at some future time T_q (§1.5), derive any
 private key from any public key. The adversary can create records, sign them, and anchor
-them at any time after T<sub>q</sub>. The adversary cannot rewrite history: no commitment
+them at any time after T_q. The adversary cannot rewrite history: no commitment
 can be inserted into a block that has already been mined, and no block can be
 reorganised without paying the corresponding proof-of-work.
 
@@ -304,7 +304,7 @@ case they can compel disclosure.
 ### 3.2 What the record defends
 
 The record defends the claim "this party controlled this key at this time, and
-that is publicly ordered before T<sub>q</sub>". It defends it against an adversary who can
+that is publicly ordered before T_q". It defends it against an adversary who can
 forge signatures, because forging a signature does not help with a commitment
 that was already anchored.
 
