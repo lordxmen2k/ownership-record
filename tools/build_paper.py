@@ -171,16 +171,39 @@ BODY = (
     + contents_html + "\n" + frag + "\n</body>\n</html>\n"
 )
 
-def clean(value, fallback):
-    if not value or value.strip().upper().startswith("TODO"):
-        return fallback
+PLACEHOLDER_PREFIXES = ("TODO", "TBD", "XXX", "FIXME", "[", "<")
+
+
+def _reject_placeholder(field, value, allow_empty):
+    if not value:
+        if allow_empty:
+            return value
+        raise SystemExit(
+            "build_paper.py: '" + field + "' is missing. Refusing to build a "
+            "document with an empty metadata line."
+        )
+    if value.upper().startswith(PLACEHOLDER_PREFIXES):
+        raise SystemExit(
+            "build_paper.py: '" + field + "' still looks like a placeholder ('"
+            + value + "'). Refusing to build a document that would carry one. "
+            "Fill it in the source markdown, or remove the line, then rebuild."
+        )
     return value
 
-author = clean(meta.get("Author"), "[Author name to be supplied]")
-affil = clean(meta.get("Affiliation"), "[Affiliation to be supplied]")
-doi = meta.get("DOI", "")
-repository = meta.get("Repository", "")
-date = meta.get("Date", "6 December 2026")
+
+def required(field):
+    return _reject_placeholder(field, (meta.get(field) or "").strip(), False)
+
+
+def optional(field):
+    return _reject_placeholder(field, (meta.get(field) or "").strip(), True)
+
+
+author = required("Author")
+affil = optional("Affiliation")
+doi = required("DOI")
+repository = required("Repository")
+date = optional("Date") or "6 December 2026"
 
 COVER = (
     "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<style>"
@@ -212,13 +235,13 @@ COVER = (
     "<div class=\"subtitle\">" + subtitle + "</div>"
     "<div class=\"spacer\"></div>"
     "<div class=\"claim\">proof of ownership of X, anchored at time T, corroborated by Y</div>"
-    "<div class=\"meta\">"
-    "<div><span class=\"k\">Author</span> &nbsp; " + author + "</div>"
-    "<div><span class=\"k\">Affiliation</span> &nbsp; " + affil + "</div>"
-    "<div><span class=\"k\">DOI</span> &nbsp; " + doi + "</div>"
-    "<div><span class=\"k\">Repository</span> &nbsp; " + repository + "</div>"
-    "</div>"
-    "<div class=\"foot\">Code Apache-2.0 &nbsp;&middot;&nbsp; Prose CC BY 4.0 &nbsp;&middot;&nbsp; " + date + "</div>"
+    + "<div class=\"meta\">"
+    + "<div><span class=\"k\">Author</span> &nbsp; " + author + "</div>"
+    + ("<div><span class=\"k\">Affiliation</span> &nbsp; " + affil + "</div>" if affil else "")
+    + "<div><span class=\"k\">DOI</span> &nbsp; " + doi + "</div>"
+    + "<div><span class=\"k\">Repository</span> &nbsp; " + repository + "</div>"
+    + "</div>"
+    + "<div class=\"foot\">Code Apache-2.0 &nbsp;&middot;&nbsp; Prose CC BY 4.0 &nbsp;&middot;&nbsp; " + date + "</div>"
     "</div></div></body></html>\n"
 )
 
