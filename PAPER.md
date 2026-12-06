@@ -2,7 +2,7 @@
 
 **Author:** Gerald Enrique Nelson Mc Kenzie
 **Affiliation:** Tico Internet LLC
-**DOI:** 10.5281/zenodo.24890982 (supplied by the author; not independently verified)
+**DOI:** 10.5281/zenodo.24890982
 **Licence:** CC BY 4.0
 **Artefacts:** reference implementation and conformance vectors, Apache-2.0
 **Repository:** https://github.com/lordxmen2k/ownership-record
