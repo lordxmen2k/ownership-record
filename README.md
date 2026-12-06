@@ -19,6 +19,45 @@ test vectors.
 - `Ownership-Record-A-Pre-Threat-Custody-Record-for-Bearer-Assets.pdf` - the typeset paper
 - `LICENSE` - Apache-2.0
 
+## Terms
+
+These words are used in fixed senses throughout this repository.
+
+- **The threat.** A cryptographically relevant quantum computer: a machine able to
+  derive a private key from a public key. The paper writes the time it arrives as
+  `T_q`. No date is forecast for it.
+- **Pre-threat.** Before the threat arrives, while the holder is still the only
+  person who can produce the proof.
+- **Holder.** The party asserting control of key material, who builds the record
+  and keeps it private until it is needed.
+- **Relying party.** Whoever later judges a revealed record: a court, an
+  arbitrator, an exchange, an insolvency practitioner, an heir, a counterparty.
+- **Corroborator.** A third party who attests to the binding, such as a
+  custodian, an exchange, a notary or an auditor.
+- **Commitment.** A 32-byte tagged hash. Two are distinguished. The *body
+  commitment* covers the record with every signature blank, and is what each key
+  signs. The *record commitment* covers the complete record including its
+  signatures, and is the only value that is published.
+- **Key-control proof.** A signature by a named key over a message binding that
+  key, its chain and the body commitment to this record, so the signature cannot
+  be moved onto a different record, key or chain.
+- **Anchor.** Publishing the record commitment in an ordering nobody can rewrite.
+  The *anchor receipt* is the evidence that it was included: the chain, the
+  transaction id, the block height and the block hash. It is kept separately from
+  the record.
+- **Exposure.** A key is exposed when its public key is visible to the adversary.
+  *At rest* means visible while the asset is unspent and nothing is pending; *on
+  spend* means visible only while a transaction spends it.
+- **Migratable and irreducible.** Exposed coins are *migratable* when a key that
+  can still sign exists, so the holder can move them to a quantum-resistant
+  output. They are *irreducible* when no such key exists in practice, because the
+  coins are dormant, lost or Satoshi-era.
+- **Evidentiary value.** How much weight a relying party can put on the record's
+  assertion.
+- **Fingerprint.** A short, human-comparable rendering of the record commitment.
+- **Chain-agnostic.** The format names a chain on every asset reference and every
+  key-control entry, instead of assuming one chain for the whole record.
+
 ## Why it was born
 
 Crypto assets are bearer instruments. Whoever holds the key holds the asset, and
@@ -42,7 +81,8 @@ public key is already on chain, the attack needs no action from you. Estimates
 of how much Bitcoin is exposed range from roughly 30 percent of supply
 ([arXiv:2606.14484](https://arxiv.org/html/2606.14484)) to roughly 36 percent
 ([ChainQuery](https://chainquery.com/reports/quantum-exposure)), and the
-disagreement is about how P2PK outputs are counted. On Solana the exposure is
+disagreement is about how pay-to-public-key (P2PK) outputs are counted. On
+Solana the exposure is
 total rather than partial, because every address is an Ed25519 public key and
 nothing is hidden behind a hash
 ([arXiv:2608.22924](https://arxiv.org/html/2608.22924)).
@@ -81,7 +121,8 @@ custodian insolvency.
    `signing_message()` that contains the body commitment, its chain, and its own
    key. A signature therefore cannot be transplanted onto a different record.
 3. **Anchor the commitment.** `commitment()` is 32 bytes. Publish those 32 bytes
-   in whatever medium you trust for ordering: a Bitcoin data-carrier output, an
+   in whatever medium you trust for ordering: a Bitcoin data-carrier output, which
+   is an output whose script carries data rather than a spending condition, an
    OpenTimestamps batch, an RFC 3161 timestamp authority, a newspaper.
 4. **Keep the record private.** Store it wherever you store a will.
 5. **Reveal on dispute.** Show the record and the anchor receipt. The verifier

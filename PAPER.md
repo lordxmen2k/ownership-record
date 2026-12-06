@@ -44,11 +44,13 @@ difference.
 The exposure is large and unevenly distributed. One survey puts Bitcoin's
 quantum-exposed supply at roughly 6.0 million BTC, about 30 percent, of which
 about 2.3 million are irreducibly at risk because the coins are dormant, lost or
-Satoshi-era [1]. A commercial UTXO-walk registry puts it at 7,185,508 BTC, about
+Satoshi-era [1]. A commercial unspent-transaction-output (UTXO) walk registry
+puts it at 7,185,508 BTC, about
 35.7 percent of circulating supply, at block 978,978 on 6 December 2026, with
-1,702,676 BTC in always-exposed P2PK outputs [2]. The disagreement is
-methodological, and the registry's own revision history shows why: a correction
-moved P2PK from about 0.85 million to about 1.72 million BTC [2]. On Ethereum,
+1,702,676 BTC in always-exposed pay-to-public-key (P2PK) outputs [2]. The
+disagreement is methodological, and the registry's own revision history shows
+why: a correction moved P2PK from about 0.85 million to about 1.72 million BTC
+[2]. On Ethereum,
 50 to 65 percent of supply sits at key-revealed accounts [1]. On Solana the
 exposure is total rather than partial, because every address is an Ed25519
 public key and nothing is hidden behind a hash, so accounts that have never
@@ -124,6 +126,82 @@ existed.
    and China, and a property-law analysis that states what the record cannot do.
 5. An explicit novelty boundary against the closest prior art.
 
+### 1.5 Terms and notation
+
+The paper uses the following terms in fixed senses. Each is defined here once and
+used consistently thereafter.
+
+**The threat, and T<sub>q</sub>.** The *threat* is the arrival of a cryptographically
+relevant quantum computer: a machine able to derive a private key from a public
+key in the elliptic curve groups used by the chains in scope. T<sub>q</sub> denotes the
+time at which that capability first exists. It is a parameter of the threat
+model, not a forecast, and this paper asserts no date for it; §1.1 gives current
+resource estimates rather than a schedule. *Pre-threat* means before T<sub>q</sub>.
+
+**Holder.** The party asserting control of key material, who builds the record
+and holds it privately until it is needed.
+
+**Relying party.** Any person or forum that later evaluates a revealed record: a
+court, an arbitrator, an exchange, an insolvency practitioner, an heir, or a
+counterparty.
+
+**Corroborator.** The third party whose attestation supports the holder's claim,
+such as a custodian, an exchange, a notary or an auditor. The *corroboration leg*
+is the part of the record's credibility that depends on such an attestation
+rather than on the record's own cryptography.
+
+**Ownership Record.** The artefact this paper specifies: a canonical JSON
+document asserting that a named holder controlled named key material for named
+assets, carrying a mandatory 32-byte nonce, per-entry key-control proofs, and a
+record commitment. It is evidence rather than a lock. It does not move assets,
+does not create priority, and confers no consensus-level advantage.
+
+**Commitment.** A 32-byte tagged hash. Two are distinguished and must not be
+confused. The *body commitment* is taken over the record with every signature
+blank, and is the value each key signs. The *record commitment* is taken over the
+complete record including its signatures, and is the value that is published.
+
+**Key-control proof.** A signature by a named key over a deterministic message
+binding that key, its chain and the body commitment to this record, so that the
+signature cannot be transplanted onto a different record, a different key or a
+different chain.
+
+**Anchor.** The act of publishing the record commitment in a public ordering
+that the adversary cannot rewrite, together with the resulting evidence of
+inclusion. The *anchor receipt* is that evidence, and comprises at minimum the
+chain, the transaction identifier, the block height and the block hash. The
+receipt is held separately from the record, because the anchor commits to the
+record and a locator inside the record would therefore be circular.
+
+**Exposure.** A key is *exposed* when its public key is visible to the adversary.
+Exposure is *at rest* when the public key is visible while the asset is unspent
+and no transaction is pending, and *on spend* when the public key becomes
+visible only as a transaction spends the asset. A chain whose addresses are
+public keys therefore has total at-rest exposure. A chain that hides keys behind
+hashes until spend has on-spend exposure only, plus at-rest exposure for any
+output whose key was revealed by an earlier spend.
+
+**Migratable and irreducible.** Exposed supply is *migratable* when a key able to
+sign still exists, so the holder can move the asset to a quantum-resistant
+output. It is *irreducible* when no such key is available in practice, because
+the coins are dormant, lost or Satoshi-era, so no migration can rescue them. The
+two published estimates disagree about the irreducible share.
+
+**Chain-agnostic.** The format names a chain explicitly in every `subject.refs`
+entry and every `key_control` entry, and carries a signature algorithm per
+entry, rather than assuming one chain or one algorithm at document level.
+
+**Evidentiary value.** The weight a relying party can place on a record's
+assertion. Figure 4 plots it for the two components separately: the signature's
+evidentiary value falls to zero at T<sub>q</sub>, and the anchor's does not.
+
+**Sunset and flag day.** A *sunset* is a protocol rule that, from a fixed point,
+stops accepting legacy quantum-vulnerable signatures. A *flag day* is that fixed
+point: the moment at which a rule takes effect for all users at once.
+
+**Conformance.** An implementation is conformant if it reproduces every value in
+`test_vectors.json` from the record alone.
+
 ## 2. Related work
 
 ### 2.1 PACTs
@@ -131,7 +209,8 @@ existed.
 The closest prior art is recent, explicit, and must be stated first. Dan
 Robinson's Provable Address-Control Timestamps have the holder generate a
 256-bit secret salt, use BIP-322 full message signing to prove control of the
-scriptPubKey of a vulnerable unspent output, and commit the PACT purpose, the
+scriptPubKey of a vulnerable unspent output, the scriptPubKey being the locking
+script that defines how an output may be spent, and commit the PACT purpose, the
 network, the vulnerable scriptPubKey and the salt inside the signed message [7].
 The salted commitment is timestamped through OpenTimestamps, and the salt, the
 proof and the timestamp all remain private [7][8]. A future upgrade could accept
@@ -204,17 +283,17 @@ restricting legacy spends at a flag day two years after that [23]. Nine Bitcoin
 developers, signing as individuals, made post-quantum signatures their top
 priority on 3 December 2026 and committed to proposals by the end of January 2027
 [24]. For compact post-quantum signing, SHRINCS combines a stateless hash-based
-scheme with an unbalanced XMSS tree to reach 324-byte stateful signatures with
-static backups [25].
+scheme with an unbalanced eXtended Merkle Signature Scheme (XMSS) tree to reach
+324-byte stateful signatures with static backups [25].
 
 ## 3. Threat model
 
 ### 3.1 Adversary capabilities
 
 The adversary can read everything published, including every anchored
-commitment. The adversary can, at some future time T_q, derive any private key
-from any public key. The adversary can create records, sign them, and anchor
-them at any time after T_q. The adversary cannot rewrite history: no commitment
+commitment. The adversary can, at some future time T<sub>q</sub> (§1.5), derive any
+private key from any public key. The adversary can create records, sign them, and anchor
+them at any time after T<sub>q</sub>. The adversary cannot rewrite history: no commitment
 can be inserted into a block that has already been mined, and no block can be
 reorganised without paying the corresponding proof-of-work.
 
@@ -225,7 +304,7 @@ case they can compel disclosure.
 ### 3.2 What the record defends
 
 The record defends the claim "this party controlled this key at this time, and
-that is publicly ordered before T_q". It defends it against an adversary who can
+that is publicly ordered before T<sub>q</sub>". It defends it against an adversary who can
 forge signatures, because forging a signature does not help with a commitment
 that was already anchored.
 
@@ -301,10 +380,11 @@ coincide, so the result matches RFC 8785 for the permitted value types.
 
 ### 4.2 Tagged hashing and the two-phase binding
 
-Commitments use a BIP-340 style tagged hash, with separate tags for the record
-commitment and the body commitment. The doubled tag digest provides domain
-separation, so a commitment can never be confused with a hash from another
-protocol, another version, or the body hash.
+Commitments use a BIP-340 style tagged hash: SHA-256 over the concatenation of a
+domain tag, the SHA-256 of that tag, and the message. Separate tags are used for
+the record commitment and the body commitment. The doubled tag digest provides
+domain separation, so a commitment can never be confused with a hash from
+another protocol, another version, or the body hash.
 
 A signature cannot commit to a record that contains it, so binding happens in two
 phases. The record is built with every signature blank. `body_commitment()`
@@ -331,9 +411,10 @@ good nonce from a bad one that happens to look varied.
 
 ### 4.4 The anchor
 
-`commitment()` is 32 bytes, and those 32 bytes are what gets published. On
-Bitcoin the old 80-byte standard data-carrier limit is no longer the relevant
-policy: Bitcoin Core 30.0 raises the default `-datacarriersize` to 100,000,
+`commitment()` is 32 bytes, and those 32 bytes are what gets published. A data
+carrier is an output whose scriptPubKey carries arbitrary data rather than a
+spending condition. On Bitcoin the old 80-byte standard data-carrier limit is no
+longer the relevant policy: Bitcoin Core 30.0 raises the default `-datacarriersize` to 100,000,
 permits multiple data-carrier outputs per transaction for relay and mining, and
 applies the limit to the aggregate size of the scriptPubKeys across all such
 outputs, excluding the scriptPubKey size itself, with `-datacarriersize=83`
@@ -361,14 +442,18 @@ the one before it. This is how a claim transfers, and how a renewal is expressed
 
 ### 5.1 Hiding
 
-Hiding reduces entirely to the nonce. With a 256-bit nonce drawn independently of
+Hiding is the property that a commitment reveals nothing about the message it
+commits to. Hiding reduces entirely to the nonce. With a 256-bit nonce drawn
+independently of
 the record's contents, the commitment reveals nothing about the record to an
 adversary who cannot guess the nonce. With no nonce, or a nonce derived from the
 record, hiding fails against an adversary who can enumerate plausible records.
 
 ### 5.2 Binding
 
-Binding must not rest on an assumption the threat breaks. A Pedersen commitment's
+Binding is the property that a committer cannot open one commitment to two
+different messages. Binding must not rest on an assumption the threat breaks. A
+Pedersen commitment's
 binding is exactly the discrete logarithm problem [28], which is what Shor's
 algorithm solves, so Pedersen is the wrong primitive for an artefact meant to
 outlive a quantum computer. A hash commitment's binding is collision resistance.
@@ -436,8 +521,9 @@ resistance of the hash. RFC 4998 distinguishes timestamp renewal from hash-tree
 renewal: if the hash algorithm used to build the trees loses its security
 properties, hash-tree renewal is required, and all evidence data must then be
 accessed and re-timestamped, including the complete archive timestamps and the
-archived object [36]. `renew_by` is the hook for this. A relying party should
-treat a record past its `renew_by` as needing re-anchoring rather than as
+archived object [36]. `renew_by` is the hook for this: a field carrying the date after which the
+record should be re-anchored rather than relied on as it stands. A relying party
+should treat a record past its `renew_by` as needing re-anchoring rather than as
 invalid.
 
 ### 5.8 Why not post-quantum signatures
@@ -624,7 +710,8 @@ https://github.com/lordxmen2k/ownership-record An implementation is
 conformant if it reproduces every value in `test_vectors.json` from the record
 alone. The vectors carry, for each record, the canonical bytes, the record
 commitment, the body commitment, the signing message, the anchor payload, the
-fingerprint and the retrieval payload, plus a two-record supersession chain.
+fingerprint, which is a short human-comparable rendering of the record
+commitment, and the retrieval payload, plus a two-record supersession chain.
 
 ## References
 
