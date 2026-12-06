@@ -1,6 +1,6 @@
 # Ownership Record: A Pre-Threat Custody Record for Bearer Assets
 
-**Author:** Gerald Nelson
+**Author:** Gerald Enrique Nelson Mc Kenzie
 **Affiliation:** Tico Internet LLC
 **DOI:** 10.5281/zenodo.24890982 (supplied by the author; not independently verified)
 **Licence:** CC BY 4.0

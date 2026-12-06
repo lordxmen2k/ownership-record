@@ -8,8 +8,8 @@ license: Apache-2.0
 # The DOI below was supplied by the author and has not been independently
 # verified.
 authors:
-  - family-names: "Nelson"
-    given-names: "Gerald"
+  - family-names: "Nelson Mc Kenzie"
+    given-names: "Gerald Enrique"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24890982"
