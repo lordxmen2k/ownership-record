@@ -1,0 +1,20 @@
+{
+  "title": "Ownership Record: a pre-threat custody record for crypto assets",
+  "description": "A per-asset, pre-threat custody record: proof of ownership of X, anchored at time T, corroborated by Y. Reference implementation, format specification and conformance test vectors. The record is evidence, not a lock.",
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "version": "1.0.0",
+  "publication_date": "2026-12-06",
+  "creators": [
+    { "name": "TODO: replace with the author's name" }
+  ],
+  "keywords": [
+    "bitcoin",
+    "post-quantum",
+    "timestamping",
+    "proof of ownership",
+    "evidence"
+  ],
+  "notes": "The DOI 10.5281/zenodo.24890982 was supplied by the author and has not been independently verified. Replace the creator placeholder before publishing."
+}

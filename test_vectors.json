@@ -1,0 +1,253 @@
+{
+  "body_tag": "ownership-record/v1/body",
+  "chain": {
+    "records": [
+      {
+        "claim": "proof of ownership of the assets described in subject",
+        "corroboration": [
+          {
+            "attester": "example-exchange",
+            "kind": "exchange-withdrawal",
+            "ref": "example-ref-0001"
+          }
+        ],
+        "created": "2026-12-06T00:00:00Z",
+        "custody": {
+          "form": "multisig",
+          "locations": 3,
+          "threshold": "2-of-3"
+        },
+        "key_control": [
+          {
+            "alg": "ecdsa-secp256k1",
+            "chain": "bitcoin",
+            "key": "bc1qexample0000000000000000000000000000",
+            "msg": "ownership-record/v1 test vector A",
+            "scheme": "bip322-simple",
+            "sig": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "nonce": "3f9a1c7e52b8d4061fa97c3e2b5d8407a6c1f39e57b2d8401c6a9f3e7b25d814",
+        "reachability": {
+          "holder": "example-holder",
+          "successor": "example-heir"
+        },
+        "renew_by": "2030-01-01T00:00:00Z",
+        "subject": {
+          "kind": "assets",
+          "refs": [
+            {
+              "chain": "bitcoin",
+              "id": "bc1qexample0000000000000000000000000000"
+            }
+          ]
+        },
+        "supersedes": null,
+        "v": 1
+      },
+      {
+        "claim": "proof of ownership of the assets described in subject",
+        "corroboration": [
+          {
+            "attester": "example-exchange",
+            "kind": "exchange-withdrawal",
+            "ref": "example-ref-0001"
+          }
+        ],
+        "created": "2027-01-01T00:00:00Z",
+        "custody": {
+          "form": "multisig",
+          "locations": 3,
+          "threshold": "2-of-3"
+        },
+        "key_control": [
+          {
+            "alg": "ml-dsa-44",
+            "chain": "bitcoin",
+            "key": "bc1qexample0000000000000000000000000000",
+            "msg": "ownership-record/v1 test vector A",
+            "scheme": "bip322-simple",
+            "sig": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "nonce": "5a7c3e19b4d8206f1e93c7a5b2d84f061c9e3b7a5d2f84016c7b9e3a5f2d8147",
+        "reachability": {
+          "holder": "example-holder",
+          "successor": "example-heir"
+        },
+        "renew_by": "2030-01-01T00:00:00Z",
+        "subject": {
+          "kind": "assets",
+          "refs": [
+            {
+              "chain": "bitcoin",
+              "id": "bc1qexample0000000000000000000000000000"
+            }
+          ]
+        },
+        "supersedes": "ba235eb3924d4b557e00136dfd11f485b0f28fbe1f10ea850b3af3084e399882",
+        "v": 1
+      }
+    ]
+  },
+  "commit_tag": "ownership-record/v1",
+  "qr_scheme": "ownrec",
+  "vectors": [
+    {
+      "anchor_payload_hex": "ba235eb3924d4b557e00136dfd11f485b0f28fbe1f10ea850b3af3084e399882",
+      "body_commitment": "0635ed0e0167dc4db79eb71e576c8d146e3b661fc9ce02413fb5999b772ebb11",
+      "canonical": "{\"claim\":\"proof of ownership of the assets described in subject\",\"corroboration\":[{\"attester\":\"example-exchange\",\"kind\":\"exchange-withdrawal\",\"ref\":\"example-ref-0001\"}],\"created\":\"2026-12-06T00:00:00Z\",\"custody\":{\"form\":\"multisig\",\"locations\":3,\"threshold\":\"2-of-3\"},\"key_control\":[{\"alg\":\"ecdsa-secp256k1\",\"chain\":\"bitcoin\",\"key\":\"bc1qexample0000000000000000000000000000\",\"msg\":\"ownership-record/v1 test vector A\",\"scheme\":\"bip322-simple\",\"sig\":\"0000000000000000000000000000000000000000000000000000000000000000\"}],\"nonce\":\"3f9a1c7e52b8d4061fa97c3e2b5d8407a6c1f39e57b2d8401c6a9f3e7b25d814\",\"reachability\":{\"holder\":\"example-holder\",\"successor\":\"example-heir\"},\"renew_by\":\"2030-01-01T00:00:00Z\",\"subject\":{\"kind\":\"assets\",\"refs\":[{\"chain\":\"bitcoin\",\"id\":\"bc1qexample0000000000000000000000000000\"}]},\"supersedes\":null,\"v\":1}",
+      "commitment": "ba235eb3924d4b557e00136dfd11f485b0f28fbe1f10ea850b3af3084e399882",
+      "fingerprint": "BA23 5EB3 924D 4B55",
+      "name": "vector-a",
+      "qr_payload": "ownrec://v1?c=ba235eb3924d4b557e00136dfd11f485b0f28fbe1f10ea850b3af3084e399882",
+      "record": {
+        "claim": "proof of ownership of the assets described in subject",
+        "corroboration": [
+          {
+            "attester": "example-exchange",
+            "kind": "exchange-withdrawal",
+            "ref": "example-ref-0001"
+          }
+        ],
+        "created": "2026-12-06T00:00:00Z",
+        "custody": {
+          "form": "multisig",
+          "locations": 3,
+          "threshold": "2-of-3"
+        },
+        "key_control": [
+          {
+            "alg": "ecdsa-secp256k1",
+            "chain": "bitcoin",
+            "key": "bc1qexample0000000000000000000000000000",
+            "msg": "ownership-record/v1 test vector A",
+            "scheme": "bip322-simple",
+            "sig": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "nonce": "3f9a1c7e52b8d4061fa97c3e2b5d8407a6c1f39e57b2d8401c6a9f3e7b25d814",
+        "reachability": {
+          "holder": "example-holder",
+          "successor": "example-heir"
+        },
+        "renew_by": "2030-01-01T00:00:00Z",
+        "subject": {
+          "kind": "assets",
+          "refs": [
+            {
+              "chain": "bitcoin",
+              "id": "bc1qexample0000000000000000000000000000"
+            }
+          ]
+        },
+        "supersedes": null,
+        "v": 1
+      },
+      "signing_message": "ownership-record/v1\nbody=0635ed0e0167dc4db79eb71e576c8d146e3b661fc9ce02413fb5999b772ebb11\nchain=bitcoin\nkey=bc1qexample0000000000000000000000000000"
+    },
+    {
+      "anchor_payload_hex": "193daf779368f336cf6fa75c4ab054bc64e388cf79f776c78ec3e547bd9ba24d",
+      "body_commitment": "f00fe0cef8dcb789730b94589a4c65ba57d1795fca314aee561590fdaea8e6e0",
+      "canonical": "{\"claim\":\"proof of ownership of the assets described in subject\",\"created\":\"2026-12-06T00:00:00Z\",\"key_control\":[{\"alg\":\"ecdsa-secp256k1\",\"chain\":\"bitcoin\",\"key\":\"bc1qexample0000000000000000000000000001\",\"msg\":\"ownership-record/v1 test vector B\",\"scheme\":\"bip322-simple\",\"sig\":\"1111111111111111111111111111111111111111111111111111111111111111\"}],\"nonce\":\"c41e8b7a05d93f6271be48ca3d9075f2e6b1a48c7d0395fe62ab7c1d84e09f36\",\"renew_by\":\"2030-01-01T00:00:00Z\",\"subject\":{\"kind\":\"assets\",\"refs\":[{\"chain\":\"bitcoin\",\"id\":\"bc1qexample0000000000000000000000000001\"}]},\"supersedes\":null,\"v\":1}",
+      "commitment": "193daf779368f336cf6fa75c4ab054bc64e388cf79f776c78ec3e547bd9ba24d",
+      "fingerprint": "193D AF77 9368 F336",
+      "name": "vector-b",
+      "qr_payload": "ownrec://v1?c=193daf779368f336cf6fa75c4ab054bc64e388cf79f776c78ec3e547bd9ba24d",
+      "record": {
+        "claim": "proof of ownership of the assets described in subject",
+        "created": "2026-12-06T00:00:00Z",
+        "key_control": [
+          {
+            "alg": "ecdsa-secp256k1",
+            "chain": "bitcoin",
+            "key": "bc1qexample0000000000000000000000000001",
+            "msg": "ownership-record/v1 test vector B",
+            "scheme": "bip322-simple",
+            "sig": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ],
+        "nonce": "c41e8b7a05d93f6271be48ca3d9075f2e6b1a48c7d0395fe62ab7c1d84e09f36",
+        "renew_by": "2030-01-01T00:00:00Z",
+        "subject": {
+          "kind": "assets",
+          "refs": [
+            {
+              "chain": "bitcoin",
+              "id": "bc1qexample0000000000000000000000000001"
+            }
+          ]
+        },
+        "supersedes": null,
+        "v": 1
+      },
+      "signing_message": "ownership-record/v1\nbody=f00fe0cef8dcb789730b94589a4c65ba57d1795fca314aee561590fdaea8e6e0\nchain=bitcoin\nkey=bc1qexample0000000000000000000000000001"
+    },
+    {
+      "anchor_payload_hex": "d238179cb2c7be13c7d5e214c60b781644da1c3f9c3a13e1f95e1ad092cbc1ac",
+      "body_commitment": "599a47683131c5398433c5b760663acf6b3b9f7e9d2430b7db247238577a82c6",
+      "canonical": "{\"claim\":\"proof of ownership of the assets described in subject\",\"corroboration\":[{\"attester\":\"example-custodian\",\"kind\":\"custodian-statement\",\"ref\":\"example-ref-0002\"}],\"created\":\"2026-12-06T00:00:00Z\",\"custody\":{\"form\":\"mpc\",\"locations\":2,\"threshold\":\"2-of-3\"},\"key_control\":[{\"alg\":\"ecdsa-secp256k1\",\"chain\":\"ethereum\",\"key\":\"0x0000000000000000000000000000000000000001\",\"msg\":\"ownership-record/v1 test vector C\",\"scheme\":\"eip191-personal_sign\",\"sig\":\"2222222222222222222222222222222222222222222222222222222222222222\"},{\"alg\":\"ed25519\",\"chain\":\"solana\",\"key\":\"ExampleSoLanaPubKey0000000000000000000000\",\"msg\":\"ownership-record/v1 test vector C\",\"scheme\":\"ed25519-offchain-message\",\"sig\":\"3333333333333333333333333333333333333333333333333333333333333333\"}],\"nonce\":\"9d2f7b14c6a08e35f1d47b92a6c03e857f1b4d29a7c6e038f5b1d2749a6c8e30\",\"reachability\":{\"holder\":\"example-holder\",\"successor\":\"example-heir\"},\"renew_by\":\"2030-01-01T00:00:00Z\",\"subject\":{\"kind\":\"assets\",\"refs\":[{\"chain\":\"ethereum\",\"id\":\"0x0000000000000000000000000000000000000001\"},{\"chain\":\"solana\",\"id\":\"ExampleSoLanaPubKey0000000000000000000000\"}]},\"supersedes\":null,\"v\":1}",
+      "commitment": "d238179cb2c7be13c7d5e214c60b781644da1c3f9c3a13e1f95e1ad092cbc1ac",
+      "fingerprint": "D238 179C B2C7 BE13",
+      "name": "vector-c",
+      "qr_payload": "ownrec://v1?c=d238179cb2c7be13c7d5e214c60b781644da1c3f9c3a13e1f95e1ad092cbc1ac",
+      "record": {
+        "claim": "proof of ownership of the assets described in subject",
+        "corroboration": [
+          {
+            "attester": "example-custodian",
+            "kind": "custodian-statement",
+            "ref": "example-ref-0002"
+          }
+        ],
+        "created": "2026-12-06T00:00:00Z",
+        "custody": {
+          "form": "mpc",
+          "locations": 2,
+          "threshold": "2-of-3"
+        },
+        "key_control": [
+          {
+            "alg": "ecdsa-secp256k1",
+            "chain": "ethereum",
+            "key": "0x0000000000000000000000000000000000000001",
+            "msg": "ownership-record/v1 test vector C",
+            "scheme": "eip191-personal_sign",
+            "sig": "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          {
+            "alg": "ed25519",
+            "chain": "solana",
+            "key": "ExampleSoLanaPubKey0000000000000000000000",
+            "msg": "ownership-record/v1 test vector C",
+            "scheme": "ed25519-offchain-message",
+            "sig": "3333333333333333333333333333333333333333333333333333333333333333"
+          }
+        ],
+        "nonce": "9d2f7b14c6a08e35f1d47b92a6c03e857f1b4d29a7c6e038f5b1d2749a6c8e30",
+        "reachability": {
+          "holder": "example-holder",
+          "successor": "example-heir"
+        },
+        "renew_by": "2030-01-01T00:00:00Z",
+        "subject": {
+          "kind": "assets",
+          "refs": [
+            {
+              "chain": "ethereum",
+              "id": "0x0000000000000000000000000000000000000001"
+            },
+            {
+              "chain": "solana",
+              "id": "ExampleSoLanaPubKey0000000000000000000000"
+            }
+          ]
+        },
+        "supersedes": null,
+        "v": 1
+      },
+      "signing_message": "ownership-record/v1\nbody=599a47683131c5398433c5b760663acf6b3b9f7e9d2430b7db247238577a82c6\nchain=ethereum\nkey=0x0000000000000000000000000000000000000001"
+    }
+  ],
+  "version": 1
+}
