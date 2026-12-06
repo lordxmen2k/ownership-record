@@ -1,8 +1,12 @@
 import re
 import subprocess
 import pathlib
+import sys
 from playwright.sync_api import sync_playwright
 from pypdf import PdfWriter, PdfReader
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import figures
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BUILD = ROOT / ".paper-build"
@@ -57,6 +61,16 @@ for m in re.finditer(r"<h2[^>]*>(.*?)</h2>", frag, re.S):
         targets.append(m.end() + pm.start())
 for start in sorted(targets, reverse=True):
     frag = frag[:start] + '<p class="dropcap">' + frag[start + 3:]
+
+for _name, _fn in figures.FIGURES.items():
+    _marker = "<!-- figure:" + _name + " -->"
+    if _marker not in frag:
+        raise SystemExit(
+            "build_paper.py: figure marker '" + _marker + "' is missing from "
+            "the source markdown. Add it, or remove the figure from "
+            "tools/figures.py, so the two cannot drift apart."
+        )
+    frag = frag.replace(_marker, _fn())
 
 KEYWORDS = (
     '<div class="keywords">'
@@ -162,6 +176,57 @@ code {
   font-variant: small-caps;
   letter-spacing: 0.09em;
   color: #1d4a63;
+}
+figure { margin: 7mm auto; max-width: 158mm; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption {
+  margin-top: 3.5mm;
+  font-size: 8.7pt;
+  line-height: 1.5;
+  color: #333333;
+  text-align: left;
+}
+figcaption b {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: #1d4a63;
+  font-weight: normal;
+}
+.flow { display: flex; align-items: stretch; }
+.stage {
+  flex: 1 1 0;
+  border: 0.6pt solid #c9c2b4;
+  background: #faf8f4;
+  padding: 3mm 2.5mm;
+}
+.stage .n {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: #1d4a63;
+  font-size: 7.8pt;
+}
+.stage .t {
+  font-size: 8.5pt;
+  line-height: 1.36;
+  margin-top: 1.4mm;
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+.arrow {
+  flex: 0 0 5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d4a63;
+  font-size: 10pt;
+}
+.flow-note {
+  margin-top: 3mm;
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #444444;
+  line-height: 1.45;
 }
 """
 

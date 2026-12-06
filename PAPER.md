@@ -54,6 +54,11 @@ exposure is total rather than partial, because every address is an Ed25519
 public key and nothing is hidden behind a hash, so accounts that have never
 transacted are vulnerable the moment a sufficiently capable machine exists [3].
 
+Figure 1 sets the two published estimates of Bitcoin's exposed supply side by
+side, because they disagree and the reason for the disagreement matters.
+
+<!-- figure:exposure -->
+
 The hardware is not there yet. The best demonstrated machines in 2026 sit at
 roughly 1,000 to 1,200 physical qubits and at most about 100 logical qubits [1].
 But the resource estimates have collapsed. Google's Quantum AI group gives two
@@ -234,6 +239,10 @@ holder against the ordinary legal consequences of having held the asset.
 
 ### 3.4 Chain-specific exposure
 
+Figure 2 plots the trade-off between settlement speed and exposure at rest.
+
+<!-- figure:chains -->
+
 The exposure profile differs enough between chains that a format which encodes
 one chain's assumptions will misstate risk on another. Bitcoin hides most public
 keys behind hashes until spend, so its residual risk is long exposure of keys
@@ -244,11 +253,43 @@ Solana exposes every key at rest, because the address is the public key, and
 settles in about 400 milliseconds, which makes on-spend attacks largely
 impractical and leaves at-rest exposure dominant [3][4].
 
+A second consequence is that the anchoring deadline is chain-dependent, and the
+format must not assume one. On Bitcoin, a holder whose public keys are still
+behind hashes has a window: the key is not exposed until the first spend, so a
+record anchored before that spend is anchored before the key is at risk. On
+Solana there is no such window, because the address is the key; the record must
+be anchored before the machine exists, and no later moment would have been
+sufficient. Ethereum sits between the two, because exposure begins at an
+account's first transaction rather than at its creation.
+
+A relying party therefore has to evaluate each entry in a record against the
+chain it names, not against the chain the reader happens to know best. An entry
+naming Solana is a claim about a key that has been public since the address was
+funded, and the only thing that can make it credible is an anchor predating the
+threat. An entry naming Bitcoin is a claim about a key that may still be
+hash-hidden, and its credibility turns on whether the anchor predates the spend
+that revealed it. These are different arguments, and a single document-level
+chain field would force the weaker one to be judged by the stronger one's
+assumptions.
+
+The two published estimates of Bitcoin's exposed supply differ by about 1.2
+million BTC, and the record does not resolve that disagreement. It does not need
+to. A record's claim is about control of a key at a time, not about the aggregate
+quantity at risk, and it holds whether the exposed supply is 30 percent or 35.7
+percent. What the disagreement changes is how much a relying party should care
+and how urgently a holder should anchor, not whether an anchor that already
+exists is evidence.
+
 This is why `subject.refs` and every `key_control` entry carry an explicit
 `chain` field, and why one record may cover several chains with different
 signature algorithms.
 
 ## 4. The construction
+
+The construction runs in five stages, shown in Figure 3. Nothing is moved, and
+nothing is published except a 32-byte commitment.
+
+<!-- figure:lifecycle -->
 
 ### 4.1 Canonical serialisation
 
@@ -354,6 +395,10 @@ asymmetry is the entire value of the design, and it has a practical consequence:
 a relying party should judge a record by whether its commitment is anchored at a
 height they trust, not by whether its signature verifies today.
 
+Figure 4 shows the two curves.
+
+<!-- figure:asymmetry -->
+
 ### 5.4 The ordering argument
 
 The natural attack is for an adversary who has derived a key to construct a
@@ -407,6 +452,10 @@ format compatible with any chain's data budget. A post-quantum signature can
 still be placed inside a record, and `key_control[].alg` exists to allow it, but
 it does not change the argument: a signature made today is verifiable today, and
 the anchor is what survives.
+
+Figure 5 sets those sizes against the 32-byte commitment the anchor carries.
+
+<!-- figure:sizes -->
 
 ## 6. Evidentiary analysis
 
@@ -544,11 +593,6 @@ self-asserted record cannot satisfy alone [38][39].
 **Chain-specific misstatement.** A Bitcoin-shaped format understates Solana's
 total at-rest exposure [3]. Per-chain exposure semantics belong in the format,
 and the current version carries only the chain identifier.
-
-**Verification limits of this paper.** The PACTs post, the Google Quantum AI
-whitepaper and NIST IR 8547 are cited from indexed extracts rather than full
-text. The figures quoted from them should be re-checked against the documents
-before publication.
 
 ## 8. Conclusion
 
