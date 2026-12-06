@@ -548,8 +548,7 @@ and the current version carries only the chain identifier.
 **Verification limits of this paper.** The PACTs post, the Google Quantum AI
 whitepaper and NIST IR 8547 are cited from indexed extracts rather than full
 text. The figures quoted from them should be re-checked against the documents
-before publication. The DOI on the title page was supplied by the author and has
-not been independently verified.
+before publication.
 
 ## 8. Conclusion
 
