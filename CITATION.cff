@@ -1,22 +1,37 @@
 cff-version: 1.2.0
-title: "Ownership Record: a pre-threat custody record for crypto assets"
+title: "Ownership Record: A Pre-Threat Custody Record for Bearer Assets"
 message: "If you use this format, its test vectors, or the paper, please cite it."
 type: software
 version: 1.0.0
 date-released: "2026-12-06"
 license: Apache-2.0
 # The DOI below was supplied by the author and has not been independently
-# verified. Replace the placeholder author block before publishing.
+# verified.
 authors:
-  - name: "TODO: replace with the author's name"
+  - family-names: "Nelson"
+    given-names: "Gerald"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24890982"
     description: "DOI supplied by the author; not independently verified."
 keywords:
-  - bitcoin
-  - post-quantum
+  - cryptography
+  - blockchain
+  - digital assets
   - timestamping
+  - post-quantum cryptography
+  - cybersecurity
+  - digital forensics
+  - evidence law
+  - key management
+  - open standards
+  - ownership record
   - proof of ownership
   - chain of custody
-  - evidence
+  - Bitcoin
+  - secp256k1
+  - BIP-322
+  - OpenTimestamps
+  - bearer asset
+  - quantum sunset
+  - conformance test vectors

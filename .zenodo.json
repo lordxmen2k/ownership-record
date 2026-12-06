@@ -1,20 +1,46 @@
 {
-  "title": "Ownership Record: a pre-threat custody record for crypto assets",
-  "description": "A per-asset, pre-threat custody record: proof of ownership of X, anchored at time T, corroborated by Y. Reference implementation, format specification and conformance test vectors. The record is evidence, not a lock.",
+  "title": "Ownership Record: A Pre-Threat Custody Record for Bearer Assets",
+  "description": "**A crypto asset is a bearer instrument: whoever holds the key holds the asset, and the chain records no owner.** A cryptographically relevant quantum computer does not attack that in the abstract. It derives a private key from a public key and then signs, which converts an unknown holder into a plausible one.\n\n**This record is evidence, not a lock.** It is a private, salted statement that a named party controlled specific key material for specific assets, reduced to a 32-byte commitment and anchored in a public ordering while the holder is still the only person who can produce it. **Nothing is moved, nothing is revealed, and no protocol change is required.**\n\n**The signature inside the record is the part a quantum computer breaks; the anchored commitment is the part that does not.** No adversary can insert a commitment into a block that has already been mined, so the record's value after the threat rests on its anchor rather than its signature.\n\n**It proves control at a time, not title.** It does not create priority, and it does not survive on its own.\n\nContents: a chain-agnostic format with a mandatory 256-bit nonce and two-phase signature binding, a dependency-free reference implementation, conformance test vectors, a primer, and a typeset paper. Code Apache-2.0; prose CC BY 4.0. Repository: https://github.com/lordxmen2k/ownership-record",
   "license": "Apache-2.0",
-  "upload_type": "software",
+  "upload_type": "publication",
+  "publication_type": "preprint",
   "access_right": "open",
   "version": "1.0.0",
   "publication_date": "2026-12-06",
   "creators": [
-    { "name": "TODO: replace with the author's name" }
+    {
+      "name": "Nelson, Gerald",
+      "affiliation": "Tico Internet LLC"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/lordxmen2k/ownership-record",
+      "resource_type": "software"
+    }
   ],
   "keywords": [
-    "bitcoin",
-    "post-quantum",
+    "cryptography",
+    "blockchain",
+    "digital assets",
     "timestamping",
+    "post-quantum cryptography",
+    "cybersecurity",
+    "digital forensics",
+    "evidence law",
+    "key management",
+    "open standards",
+    "ownership record",
     "proof of ownership",
-    "evidence"
+    "chain of custody",
+    "Bitcoin",
+    "secp256k1",
+    "BIP-322",
+    "OpenTimestamps",
+    "bearer asset",
+    "quantum sunset",
+    "conformance test vectors"
   ],
-  "notes": "The DOI 10.5281/zenodo.24890982 was supplied by the author and has not been independently verified. Replace the creator placeholder before publishing."
+  "notes": "The DOI 10.5281/zenodo.24890982 was supplied by the author and has not been independently verified."
 }

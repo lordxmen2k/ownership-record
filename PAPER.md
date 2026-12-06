@@ -1,7 +1,7 @@
 # Ownership Record: A Pre-Threat Custody Record for Bearer Assets
 
-**Author:** TODO: replace with the author's name
-**Affiliation:** TODO: replace with the affiliation, or delete this line
+**Author:** Gerald Nelson
+**Affiliation:** Tico Internet LLC
 **DOI:** 10.5281/zenodo.24890982 (supplied by the author; not independently verified)
 **Licence:** CC BY 4.0
 **Artefacts:** reference implementation and conformance vectors, Apache-2.0
